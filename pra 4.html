@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang=
+"
+en
+">
+
+<head>
+<meta charset=
+
+"UTF-8">
+
+<title>Marwadi University</title>
+
+<style>
+:root{
+--primary:#1ba3a3; /* Logo Teal Color */
+--light:#f4f9f9;
+--text:#333;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial, sans-serif;
+}
+
+body{
+background:var(--light);
+color:var(--text);
+}
+
+/* HEADER */
+header{
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:15px 40px;
+border-bottom:4px solid var(--primary);
+}
+
+header img{
+height:65px;
+
+
+
+}
+
+nav a{
+margin:0 15px;
+text-decoration:none;
+color:var(--primary);
+font-weight:600;
+}
+
+/* HERO */
+.hero{
+background:url("images/campus1.jpg
+
+") center/cover no-repeat;
+
+height:420px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.hero::after{
+content:
+""
+;
+
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+position:relative;
+text-align:center;
+color:#fff;
+}
+
+.hero-content h1{
+font-size:48px;
+}
+
+.hero-content p{
+font-size:18px;
+margin-top:10px;
+}
+
+
+
+/* SECTION */
+.section{
+padding:50px 8%;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#fff;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card h2{
+color:var(--primary);
+margin-bottom:15px;
+}
+
+.card ul{
+padding-left:20px;
+}
+
+.card ul li{
+margin-bottom:10px;
+}
+
+/* IMAGE SECTION */
+.image-section{
+margin:50px 8%;
+}
+
+.image-section img{
+width:100%;
+
+FACULTYOFENGINEERINGAND
+TECHNOLOGY
+
+Department of Computer
+
+Engineering (01CC0402) – Wed Development
+
+V.Nagi reddy(92400119076)
+border-radius:12px;
+}
+
+/* FOOTER */
+footer{
+background:var(--primary);
+color:#fff;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<img src=
+
+"images/logo.png
+"
+alt=
+"Marwadi University Logo
+">
+
+<nav>
+<a href=
+
+"#">Vision</a>
+
+<a href=
+
+"#">Mission</a>
+
+<a href=
+
+"#">PSOs</a>
+
+<a href=
+
+"#">Courses</a>
+
+<a href=
+
+"#">Recruiters</a>
+
+</nav>
+</header>
+
+<!-- HERO -->
+<section class=
+
+"hero
+">
+
+<div class=
+
+"hero-content">
+<h1>Marwadi University</h1>
+<p>NAAC A+Accredited | Knowledge • Innovation • Excellence</p>
+</div>
+</section>
+
+<!-- CONTENT-->
+<section class=
+"
+section
+">
+
+<div class=
+"
+cards
+">
+
+
+<div class=
+"
+card">
+<h2>Vision</h2>
+<p>
+To be a globally recognized universitydelivering quality education,
+fostering innovation, research, and social responsibility.
+</p>
+</div>
+
+<div class=
+"
+card">
+<h2>Mission</h2>
+<ul>
+<li>Industry aligned education</li>
+<li>Promote research and innovation</li>
+<li>Develop ethical professionals</li>
+</ul>
+</div>
+
+<div class=
+"
+card">
+
+<h2>Program Specific Outcomes</h2>
+<ul>
+<li>Apply engineering fundamentals</li>
+<li>Design sustainable solutions</li>
+<li>Demonstrate teamwork and ethics</li>
+</ul>
+</div>
+
+<div class=
+"
+card">
+
+<h2>Courses Offered</h2>
+<ul>
+<li>B.Tech – Computer Engineering</li>
+<li>B.Tech – Information Technology</li>
+<li>B.Tech – Mechanical Engineering</li>
+<li>MBA</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!--IMAGE -->
+
+
+
+<div class=
+
+"image-section
+">
+
+<img src=
+
+"images/campus2.jpg
+"
+alt=
+"Marwadi UniversityCampus
+">
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026MarwadiUniversity | All Rights Reserved
+</footer>
+
+</body>
+</html>

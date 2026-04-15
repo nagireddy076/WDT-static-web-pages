@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tailwind Navbar</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-gray-800 text-white px-8 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">Nani</h1>
+
+    <ul class="flex space-x-8 items-center">
+        <li><a href="#" class="hover:text-gray-300">Home</a></li>
+        <li><a href="#" class="hover:text-gray-300">About</a></li>
+
+        <!-- Dropdown -->
+        <li class="relative group">
+            <button class="hover:text-gray-300">Services ▾</button>
+            <ul class="absolute hidden group-hover:block bg-white text-black mt-2 w-40 rounded shadow-lg">
+                <li class="px-4 py-2 hover:bg-gray-200">Web Design</li>
+                <li class="px-4 py-2 hover:bg-gray-200">Development</li>
+                <li class="px-4 py-2 hover:bg-gray-200">SEO</li>
+            </ul>
+        </li>
+
+        <li><a href="#" class="hover:text-gray-300">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION WITH BACKGROUND -->
+<div class="h-screen bg-cover bg-center flex items-center justify-center"
+     style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');">
+
+    <!-- Overlay -->
+    <div class="bg-black bg-opacity-60 p-10 rounded text-center text-white">
+
+        <h1 class="text-4xl font-bold">Welcome to Our Website!</h1>
+
+        <!-- ✨ CHANGED TEXT HERE -->
+        <p class="mt-4 text-lg">
+            Learn Web Development Technologies (WDT) and build modern websites with ease.
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

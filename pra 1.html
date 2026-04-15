@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Class Timetable</title>
+<style>
+body {
+font-family: Arial;
+}
+table { border-collapse:
+collapse; width: 100%;
+margin: auto;
+}
+th, td { border: 1px
+solid black; padding:
+10px; text-align: center;
+font-size: 14px;
+}
+th {
+background-color: lightgray;
+}
+
+.break { background-
+color: #ddd;
+
+font-weight: bold;
+}
+
+}
+</style>
+</head>
+<body>
+<h2 align="center">Class Timetable</h2>
+<table>
+
+
+<tr>
+<th>Sr.No</th>
+<th>Time</th>
+<th>Monday</th>
+<th>Tuesday</th>
+<th>Wednesday</th>
+<th>Thursday</th>
+<th>Friday</th>
+</tr>
+<tr>
+<td>1</td>
+<td>07:30 - 08:30</td>
+<td>DM</td>
+<td>EH</td>
+<td>DM</td>
+<td>EH</td>
+<td>DM</td>
+</tr>
+<tr>
+<td>2</td>
+<td>08:30 - 09:30</td>
+<td rowspan="2" class="highlight">OSS</td>
+<td>MK</td>
+<td>OSS</td>
+<td rowspan="2">LIBRARY</td>
+<td>MK</td>
+</tr>
+<tr>
+<td>3</td>
+<td>09:30 - 10:30</td>
+<td>WDT</td>
+<td>---</td>
+<td>---</td>
+</tr>
+
+
+<tr>
+<td colspan="7" class="break">BREAK (10:30 - 11:00)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>11:00 - 12:00</td>
+<td>OSS</td>
+<td>CPI</td>
+<td>MK</td>
+<td>WDT</td>
+<td>CPI</td>
+</tr>
+<tr>
+<td>5</td>
+<td>12:00 - 1:00</td>
+<td>LIBRARY</td>
+<td>EH</td>
+<td>WDT</td>
+<td>DM</td>
+<td>EH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00 - 1:30</td>
+<td>---</td>
+<td>---</td>
+<td>QLA</td>
+<td>EH</td>
+<td>WDT</td>
+</tr>
+</table>
+</body>
+</html>

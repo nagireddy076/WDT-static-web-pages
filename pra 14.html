@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WDT Quiz</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #333;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* LAYOUT */
+.main {
+    display: flex;
+    margin-top: 40px;
+}
+
+/* QUIZ BOX */
+.quiz-box {
+    width: 60%;
+    margin-left: 50px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    background: #eee;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.selected {
+    background: #2196F3 !important;
+    color: white;
+}
+
+/* BUTTONS */
+.btns {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#prevBtn { background: gray; color: white; }
+#nextBtn { background: blue; color: white; }
+
+/* QUESTION PALETTE */
+.palette {
+    width: 25%;
+    margin-left: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+.palette button {
+    width: 45px;
+    margin: 5px;
+    background: #ddd;
+}
+
+.answered {
+    background: green !important;
+    color: white;
+}
+
+.current {
+    border: 2px solid black;
+}
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <h2>GFG</h2>
+</div>
+
+<div class="main">
+
+    <!-- QUIZ -->
+    <div class="quiz-box">
+        <div id="progress"></div>
+        <h2 id="question"></h2>
+
+        <button class="option"></button>
+        <button class="option"></button>
+        <button class="option"></button>
+        <button class="option"></button>
+
+        <div class="btns">
+            <button id="prevBtn">Previous</button>
+            <button id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <!-- QUESTION PALETTE -->
+    <div class="palette" id="palette"></div>
+
+</div>
+
+<script>
+
+/* 40 QUESTIONS (same as before) */
+const questions = [
+{q:"HTML stands for?",o:["Hyper Text Markup Language","High Text","None","Other"],a:0},
+{q:"CSS used for?",o:["Structure","Style","DB","Logic"],a:1},
+{q:"JS is?",o:["Language","Framework","DB","OS"],a:0},
+{q:"<p> is?",o:["Heading","Paragraph","Div","Span"],a:1},
+{q:"Color property?",o:["font","color","text","bg"],a:1},
+{q:"React is?",o:["Framework","Language","DB","OS"],a:0},
+{q:"Image tag?",o:["img","pic","src","image"],a:0},
+{q:"Link attr?",o:["href","src","url","link"],a:0},
+{q:"Backend?",o:["Python","HTML","CSS","Bootstrap"],a:0},
+{q:"DB?",o:["MySQL","HTML","CSS","JS"],a:0}
+];
+
+// Duplicate to 40
+while(questions.length < 40){
+    questions.push(...questions.slice(0,40-questions.length));
+}
+
+let current = 0;
+let score = 0;
+let answers = new Array(questions.length).fill(null);
+
+const qEl = document.getElementById("question");
+const options = document.querySelectorAll(".option");
+const progress = document.getElementById("progress");
+const palette = document.getElementById("palette");
+
+/* LOAD QUESTION */
+function loadQuestion(){
+
+    let q = questions[current];
+
+    progress.innerText = `Question ${current+1} / ${questions.length}`;
+    qEl.innerText = q.q;
+
+    options.forEach((btn,i)=>{
+        btn.innerText = q.o[i];
+
+        btn.classList.remove("selected");
+
+        if(answers[current] === i){
+            btn.classList.add("selected");
+        }
+
+        btn.onclick = ()=>{
+            answers[current] = i;
+            loadQuestion();
+            updatePalette();
+        };
+    });
+
+    updatePalette();
+}
+
+/* NEXT */
+document.getElementById("nextBtn").onclick = ()=>{
+    if(current < questions.length - 1){
+        current++;
+        loadQuestion();
+    } else {
+        showResult();
+    }
+};
+
+/* PREVIOUS */
+document.getElementById("prevBtn").onclick = ()=>{
+    if(current > 0){
+        current--;
+        loadQuestion();
+    }
+};
+
+/* RESULT */
+function showResult(){
+    score = 0;
+    answers.forEach((ans,i)=>{
+        if(ans === questions[i].a) score++;
+    });
+
+    document.querySelector(".quiz-box").innerHTML =
+    `<h2>Completed 🎉</h2>
+     <h3>Score: ${score} / ${questions.length}</h3>
+     <button onclick="location.reload()">Restart</button>`;
+}
+
+/* PALETTE */
+function createPalette(){
+    for(let i=0;i<questions.length;i++){
+        let btn = document.createElement("button");
+        btn.innerText = i+1;
+
+        btn.onclick = ()=>{
+            current = i;
+            loadQuestion();
+        };
+
+        palette.appendChild(btn);
+    }
+}
+
+function updatePalette(){
+    let buttons = palette.querySelectorAll("button");
+
+    buttons.forEach((btn,i)=>{
+        btn.classList.remove("answered","current");
+
+        if(answers[i] !== null){
+            btn.classList.add("answered");
+        }
+
+        if(i === current){
+            btn.classList.add("current");
+        }
+    });
+}
+
+/* INIT */
+createPalette();
+loadQuestion();
+
+</script>
+
+</body>
+</html>
